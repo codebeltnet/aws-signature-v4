@@ -12,4 +12,11 @@
     <ProjectReference Include="..\..\src\Codebelt.Extensions.AwsSignature4\Codebelt.Extensions.AwsSignature4.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Update="xunit.v3.runner.console">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
 </Project>
