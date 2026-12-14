@@ -11,8 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
-# Shared responsive-layout check from the builder's own regression suite, pinned to the engine revision in use.
-$layoutTest = 'https://raw.githubusercontent.com/codebeltnet/docfx/af717274b73dab42ee16fe8a4e71d9a0370436d0/tests/framework-view/Test-Layout.cs'
+$builder = 'codebeltnet/docfx:2'
 $views = 'net-11.0', 'net-10.0'
 $failures = [Collections.Generic.List[string]]::new()
 function Assert-That([bool] $Condition, [string] $Message) {
@@ -128,7 +127,11 @@ try {
 
     if (-not $SkipLayout) {
         Write-Host 'Responsive layout (390, 768 and 1280 px)'
-        Invoke-WebRequest $layoutTest -TimeoutSec 30 -OutFile "$work/Test-Layout.cs"
+        if (-not (docker images --quiet $builder)) { docker pull --quiet $builder }
+        $builderId = docker image inspect --format '{{.Id}}' $builder
+        $container = docker create $builderId
+        try { docker cp "${container}:/opt/docfx/tools/Test-Layout.cs" "$work/Test-Layout.cs" }
+        finally { docker rm $container | Out-Null }
         $base = "$origin/api/Codebelt.Extensions.AwsSignature4"
         dotnet run --file "$work/Test-Layout.cs" -- "$base.html" "$base.Aws4HmacAuthorizationHeaderBuilder.html" "$base.DateTimeExtensions.html?view=net-10.0"
         Assert-That ($LASTEXITCODE -eq 0) 'layout fits at every width'
