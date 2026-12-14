@@ -14,7 +14,7 @@ This is a patch release with no breaking changes: it updates package dependencie
 ### Added
 
 - Added runnable `csrun` run-action generation, browser UI integration, and verification scripts under `.docfx/BuildRunActions.ps1`, `.docfx/TestRunActions.ps1`, `.docfx/run-actions.manifest.json`, `.docfx/run-actions.settings.json`, `.docfx/templates/modern/public/main.js`, and `.docfx/templates/modern/public/run-actions.js`,
-- Added local DocFX framework-view image and browser regression checks in `.docfx/TestDocfxImage.ps1` alongside responsive wrapping styles in `.docfx/templates/modern/public/main.css`,
+- Added local DocFX framework-view image and browser regression checks in `.docfx/TestDocfxImage.ps1`,
 - Added shared GitHub Actions workflows for verification (`.github/workflows/verify.yml`), pull requests (`.github/workflows/pr.yml`), prereleases (`.github/workflows/prerelease.yml`), releases (`.github/workflows/release.yml`), deployment (`.github/workflows/deploy.yml`), and post-release assurance (`.github/workflows/assurance.yml`), plus DocFX completion helper scripts in `.github/scripts/resolve-docfx-completion.sh` and `.github/scripts/test-docfx-completion.sh`.
 
 ### Changed
