@@ -1,0 +1,8 @@
+/* Inherited generic signatures and external URLs can be wider than the API content column. */
+body.ms-style dl.typelist > dd > div,
+body.ms-style dl.typelist .xref,
+body.ms-style article a.external {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
