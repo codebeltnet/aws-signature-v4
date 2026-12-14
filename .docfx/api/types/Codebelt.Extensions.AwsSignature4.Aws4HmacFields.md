@@ -4,12 +4,11 @@ example:
   - *content
 ---
 
-## Examples
-
-This example demonstrates using the `Aws4HmacFields` constants to construct AWS Signature Version 4 credential scope and authorization header components:
+Use the `Aws4HmacFields` constants when you need the scheme, timestamp, or credential scope for signing diagnostics. This example formats a UTC timestamp with the invariant culture and shows the scope for S3 in `us-east-1`. Use `Aws4HmacAuthorizationHeaderBuilder` to assemble the scope and generate a signed authorization header.
 
 ```csharp
 using System;
+using System.Globalization;
 using Codebelt.Extensions.AwsSignature4;
 
 namespace Aws4Example;
@@ -18,34 +17,21 @@ class Program
 {
     static void Main()
     {
-        var timestamp = DateTime.UtcNow;
-        var region = "us-east-1";
-        var service = "s3";
-        var clientId = "AKIAIOSFODNN7EXAMPLE";
-        
-        // Access Aws4HmacFields constants to build the credential scope
-        var dateStamp = timestamp.ToAwsDateString();
+        var timestamp = new DateTime(2022, 7, 10, 12, 50, 42, DateTimeKind.Utc);
+        const string region = "us-east-1";
+        const string service = "s3";
+
+        var dateStamp = timestamp.ToString(Aws4HmacFields.DateStampFormat, CultureInfo.InvariantCulture);
+        var dateTimeStamp = timestamp.ToString(Aws4HmacFields.DateTimeStampFormat, CultureInfo.InvariantCulture);
         var credentialScope = $"{dateStamp}/{region}/{service}/{Aws4HmacFields.Aws4Request}";
-        
-        // Format the Authorization header using Aws4HmacFields.Scheme
-        var signedHeaders = "host;x-amz-date;x-amz-content-sha256";
-        var signature = "computed-signature-hex-string";
-        
-        var authorizationHeaderValue = $"{Aws4HmacFields.Scheme} Credential={clientId}/{credentialScope}, SignedHeaders={signedHeaders}, Signature={signature}";
-        
-        // Retrieve other Aws4HmacFields constants for date formatting
-        var dateTimeStampFormat = Aws4HmacFields.DateTimeStampFormat;
-        var dateStampFormat = Aws4HmacFields.DateStampFormat;
-        var dateTimeStamp = timestamp.ToString(dateTimeStampFormat);
-        
+
         Console.WriteLine($"Scheme: {Aws4HmacFields.Scheme}");
-        Console.WriteLine($"Date-Time Stamp Format: {dateTimeStampFormat}");
-        Console.WriteLine($"Date-Time Stamp: {dateTimeStamp}");
-        Console.WriteLine($"Credential Scope: {credentialScope}");
-        Console.WriteLine($"Authorization Header: {authorizationHeaderValue}");
+        Console.WriteLine($"Date-time stamp: {dateTimeStamp}");
+        Console.WriteLine($"Credential scope: {credentialScope}");
     }
 }
 ```
 
-
-
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="6cb5200a76f8c7624a0f4ea9"><a href="~/run-actions/6cb5200a76f8c7624a0f4ea9/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/6cb5200a76f8c7624a0f4ea9/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

@@ -12,16 +12,16 @@ namespace Codebelt.Extensions.AwsSignature4;
 public class Aws4HmacAuthorizationHeader : HmacAuthorizationHeader
 {
     /// <summary>
-    /// Creates an instance of <see cref="Aws4HmacAuthorizationHeader"/> from the specified parameters.
+    /// Parses an AWS Signature Version 4 authorization header into its credential, signed headers, and signature.
     /// </summary>
     /// <param name="authorizationHeader">The raw HTTP authorization header.</param>
     /// <param name="setup">The <see cref="AuthorizationHeaderOptions" /> which may be configured.</param>
-    /// <returns>An instance of <see cref="Aws4HmacAuthorizationHeader"/>.</returns>
+    /// <returns>A <see cref="HmacAuthorizationHeader"/> containing the parsed fields, or <see langword="null"/> when required fields are missing from the parsed credentials.</returns>
     /// <exception cref="ArgumentNullException">
     /// <paramref name="authorizationHeader"/> cannot be null.
     /// </exception>
     /// <exception cref="ArgumentException">
-    /// <paramref name="authorizationHeader"/> cannot be empty or consist only of white-space characters.
+    /// <paramref name="authorizationHeader"/> cannot be empty or consist only of white-space characters and must start with the AWS4-HMAC-SHA256 scheme.
     /// </exception>
     public static HmacAuthorizationHeader Create(string authorizationHeader, Action<AuthorizationHeaderOptions> setup = null)
     {

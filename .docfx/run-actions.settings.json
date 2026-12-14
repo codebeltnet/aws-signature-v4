@@ -1,0 +1,98 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeader",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeader#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "5BCED06F7E6BC3FF123B0D82A1A42D46C18F510F0D952FD5743947A813DEDF4E",
+      "whitespaceSha256": "5BCED06F7E6BC3FF123B0D82A1A42D46C18F510F0D952FD5743947A813DEDF4E",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeaderBuilder",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeaderBuilder#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "D8605DAD9576A2A4617E0A3F115CBD1AF7575B4CB13366122065646AB7B14A95",
+      "whitespaceSha256": "D8605DAD9576A2A4617E0A3F115CBD1AF7575B4CB13366122065646AB7B14A95",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacFields",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacFields#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "CF65976472DA2E09F8AA43B068832EDA4518A08A76ECAE4BE4EA86CA6876A169",
+      "whitespaceSha256": "CF65976472DA2E09F8AA43B068832EDA4518A08A76ECAE4BE4EA86CA6876A169",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "5E6090BDF1B305FD78469B93994B6CD08596E0ECA50DFD01EA6730BAFC44615C",
+      "whitespaceSha256": "5E6090BDF1B305FD78469B93994B6CD08596E0ECA50DFD01EA6730BAFC44615C",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#2",
+      "fenceOrdinal": 2,
+      "sourceSha256": "D0074BF27A8DAE8AE0273C55504EBBB2EDC1EBA10321919455B52087A0C05842",
+      "whitespaceSha256": "D0074BF27A8DAE8AE0273C55504EBBB2EDC1EBA10321919455B52087A0C05842",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#3",
+      "fenceOrdinal": 3,
+      "sourceSha256": "F5434D0A765FACA6F1582AEFF28B5EF06E1F5B50A73BEF53BD4B106CBC345CAE",
+      "whitespaceSha256": "F5434D0A765FACA6F1582AEFF28B5EF06E1F5B50A73BEF53BD4B106CBC345CAE",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ]
+      }
+    }
+  ]
+}
