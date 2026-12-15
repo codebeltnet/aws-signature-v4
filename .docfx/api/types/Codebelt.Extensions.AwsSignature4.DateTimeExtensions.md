@@ -4,11 +4,9 @@ example:
   - *content
 ---
 
-## Examples
-
 ### Converting DateTime for AWS Credential Scope
 
-When building an AWS Signature Version 4 request, you must format the request timestamp in two distinct ways: as a date-only string for the credential scope (which identifies the date, region, service, and request terminator), and as a complete date-time string for the `x-amz-date` HTTP header. The `ToAwsDateString` and `ToAwsDateTimeString` extension methods handle this formatting using the invariant culture to ensure consistent results across all locales. This example shows how to use both methods together in the context of building a complete AWS authorization header.
+Format the same UTC timestamp for the date component of the credential scope and for the `x-amz-date` request header. Both methods use the invariant culture and format the clock value you supply. Convert local timestamps to UTC before calling either method.
 
 ```csharp
 using System;
@@ -20,29 +18,21 @@ class Program
 {
     static void Main()
     {
-        var timestamp = DateTime.Parse("2022-07-10T12:50:42Z");
-        
-        // Convert to AWS date format (yyyyMMdd)
-        var dateString = timestamp.ToAwsDateString();
-        Console.WriteLine($"AWS Date: {dateString}");  // Output: 20220710
-        
-        // Convert to AWS date-time format (yyyyMMddTHHmmssZ)
-        var dateTimeString = timestamp.ToAwsDateTimeString();
-        Console.WriteLine($"AWS DateTime: {dateTimeString}");  // Output: 20220710T125042Z
-        
-        // Use in credential scope construction
-        var credentialScope = $"{dateString}/eu-west-1/s3/aws4_request";
-        Console.WriteLine($"Credential Scope: {credentialScope}");
-        
-        // Use for x-amz-date header
-        Console.WriteLine($"x-amz-date header value: {dateTimeString}");
+        var timestamp = new DateTime(2022, 7, 10, 12, 50, 42, DateTimeKind.Utc);
+
+        Console.WriteLine($"Date for credential scope: {timestamp.ToAwsDateString()}");  // 20220710
+        Console.WriteLine($"x-amz-date header value: {timestamp.ToAwsDateTimeString()}");  // 20220710T125042Z
     }
 }
 ```
 
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="3af5be58f95963be263e48d6"><a href="~/run-actions/3af5be58f95963be263e48d6/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/3af5be58f95963be263e48d6/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
+
 ### ToAwsDateString Extension
 
-The `ToAwsDateString` extension method converts a `DateTime` to the AWS date format (`yyyyMMdd`), which is required as the date component in AWS Signature Version 4's credential scope. The credential scope defines the date, AWS region, service name, and request terminator, and is a critical part of the signing process. This example shows how to format a timestamp for use in constructing the credential scope portion of an authorization header.
+Use `ToAwsDateString` to format the date component of the credential scope as `yyyyMMdd`. For this UTC timestamp, the date is `20240115`.
 
 ```csharp
 using System;
@@ -54,19 +44,23 @@ class Program
 {
     static void Main()
     {
-        var timestamp = new DateTime(2024, 1, 15, 9, 30, 45);
-        
+        var timestamp = new DateTime(2024, 1, 15, 9, 30, 45, DateTimeKind.Utc);
+
         // Convert to date-only format for credential scope
         var dateForScope = timestamp.ToAwsDateString();
-        
+
         Console.WriteLine($"Date for credential scope: {dateForScope}");  // Output: 20240115
     }
 }
 ```
 
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="d3c33640cc03b136d4eee7dc"><a href="~/run-actions/d3c33640cc03b136d4eee7dc/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/d3c33640cc03b136d4eee7dc/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
+
 ### ToAwsDateTimeString Extension
 
-The `ToAwsDateTimeString` extension method converts a `DateTime` to the AWS date-time format (`yyyyMMddTHHmmssZ`), which must be sent in the `x-amz-date` HTTP header for every AWS Signature Version 4 request. This header value is included in the signature computation and must match the timestamp used in the credential scope. This example shows how to format a request timestamp for the required `x-amz-date` header.
+Use `ToAwsDateTimeString` to format a UTC timestamp as `yyyyMMddTHHmmssZ` for the `x-amz-date` header. Use the same timestamp when building the credential scope.
 
 ```csharp
 using System;
@@ -78,14 +72,16 @@ class Program
 {
     static void Main()
     {
-        var timestamp = new DateTime(2024, 1, 15, 14, 30, 45);
-        
+        var timestamp = new DateTime(2024, 1, 15, 14, 30, 45, DateTimeKind.Utc);
+
         // Convert to full date-time format for x-amz-date header
         var dateTimeForHeader = timestamp.ToAwsDateTimeString();
-        
+
         Console.WriteLine($"Value for x-amz-date header: {dateTimeForHeader}");  // Output: 20240115T143045Z
     }
 }
 ```
 
-
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="71a937d8d16ddd0315244771"><a href="~/run-actions/71a937d8d16ddd0315244771/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/71a937d8d16ddd0315244771/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

@@ -7,6 +7,33 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 8.4.0 was migrated from previous versions of Cuemon.Extensions.AspNetCore.Authentication.AwsSignature4.
 
+## [11.0.1] - 2026-12-16
+
+This is a patch release that updates package dependencies, repairs DocFX API examples and adds runnable run actions, migrates the documentation image build to the shared framework-view builder, and adopts the shared verification, release, and assurance workflows.
+
+### Added
+
+- Added runnable `csrun` run-action generation, browser UI integration, and verification scripts under `.docfx/BuildRunActions.ps1`, `.docfx/TestRunActions.ps1`, `.docfx/run-actions.manifest.json`, `.docfx/run-actions.settings.json`, `.docfx/templates/modern/public/main.js`, and `.docfx/templates/modern/public/run-actions.js`,
+- Added local DocFX framework-view image and browser regression checks in `.docfx/TestDocfxImage.ps1`,
+- Added shared GitHub Actions workflows for verification (`.github/workflows/verify.yml`), pull requests (`.github/workflows/pr.yml`), prereleases (`.github/workflows/prerelease.yml`), releases (`.github/workflows/release.yml`), deployment (`.github/workflows/deploy.yml`), and post-release assurance (`.github/workflows/assurance.yml`), plus DocFX completion helper scripts in `.github/scripts/resolve-docfx-completion.sh` and `.github/scripts/test-docfx-completion.sh`.
+
+### Changed
+
+- Updated `Codebelt.Extensions.Xunit.App` (13.0.0 to 13.0.1), `Cuemon.AspNetCore.Authentication` (11.0.0 to 11.0.1), `Cuemon.Security.Cryptography` (11.0.0 to 11.0.1), `Microsoft.NET.Test.Sdk` (18.12.0 to 18.13.0), `SonarAnalyzer.CSharp` (10.36.0.15337 to 10.38.0.16364), `xunit.runner.visualstudio` (4.0.1 to 4.0.2), `xunit.v3` (4.0.3 to 4.0.4), and `xunit.v3.runner.console` (4.0.3 to 4.0.4) in `Directory.Packages.props`,
+- Configured `xunit.v3.runner.console` with private asset scoping in `test/Codebelt.Extensions.AwsSignature4.Test/Codebelt.Extensions.AwsSignature4.Tests.csproj`,
+- Migrated `.docfx/BuildDocfxImage.ps1` and `.docfx/docfx.json` to the shared multi-TFM framework-view `codebeltnet/docfx:2` builder, staging `.docfx/run-actions` and ignoring generated `/.docfx/run-actions/` output in `.gitignore`,
+- Updated `.github/workflows/service-update.yml`, `.github/workflows/trigger-downstream.yml`, and `.github/workflows/scorecard.yml` to run on `ubuntu-26.04` with `actions/checkout@v7`, standardized `kebab-case` dispatch inputs with legacy key fallback, pre-dispatch assurance checks, and `ossf/scorecard-action` 2.6.0,
+- Updated `.github/CONTRIBUTING.md`, `AGENTS.md`, and `README.md` to document the split workflows, framework-view DocFX build and maintenance rules, `pr.yml` status badge, and Greptile badge.
+
+### Removed
+
+- Removed the legacy `.github/workflows/ci-pipeline.yml` workflow in favor of the split verification, PR, release, deployment, and assurance workflows,
+- Removed `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf` following migration to the shared framework-view DocFX builder.
+
+### Fixed
+
+- Fixed API examples in `.docfx/api/namespaces/Codebelt.Extensions.AwsSignature4.md` and the per-type DocFX overwrite files under `.docfx/api/types/`, and updated the `Aws4HmacAuthorizationHeader.Create` XML summary in `src/Codebelt.Extensions.AwsSignature4/Aws4HmacAuthorizationHeader.cs` to match its actual return value and `AWS4-HMAC-SHA256` scheme validation.
+
 ## [11.0.0] - 2026-11-12
 
 This is a major release that adds .NET 11 support, drops .NET 9, and updates package, CI, documentation hosting, and release automation.
@@ -199,6 +226,7 @@ This major release is first and foremost focused on ironing out any wrinkles tha
 - Aws4HmacFields class in the Codebelt.Extensions.AwsSignature4 namespace that is a collection of constants for Aws4HmacAuthorizationHeaderBuilder and related,
 - DateTimeExtensions class in the Codebelt.Extensions.AwsSignature4 namespace that consist of extension methods for the DateTime struct: ToAwsDateString, ToAwsDateTimeString.
 
+[11.0.1]: https://github.com/codebeltnet/aws-signature-v4/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/codebeltnet/aws-signature-v4/compare/v10.0.13...v11.0.0
 [10.0.13]: https://github.com/codebeltnet/aws-signature-v4/compare/v10.0.12...v10.0.13
 [10.0.12]: https://github.com/codebeltnet/aws-signature-v4/compare/v10.0.11...v10.0.12

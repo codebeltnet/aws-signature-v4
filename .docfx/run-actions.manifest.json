@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "3af5be58f95963be263e48d6",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#1",
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.AwsSignature4;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var timestamp = new DateTime(2022, 7, 10, 12, 50, 42, DateTimeKind.Utc);\n\n        Console.WriteLine($\"Date for credential scope: {timestamp.ToAwsDateString()}\");  // 20220710\n        Console.WriteLine($\"x-amz-date header value: {timestamp.ToAwsDateTimeString()}\");  // 20220710T125042Z\n    }\n}"
+      }
+    },
+    {
+      "id": "6cb5200a76f8c7624a0f4ea9",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacFields#1",
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacFields",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Extensions.AwsSignature4;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var timestamp = new DateTime(2022, 7, 10, 12, 50, 42, DateTimeKind.Utc);\n        const string region = \"us-east-1\";\n        const string service = \"s3\";\n\n        var dateStamp = timestamp.ToString(Aws4HmacFields.DateStampFormat, CultureInfo.InvariantCulture);\n        var dateTimeStamp = timestamp.ToString(Aws4HmacFields.DateTimeStampFormat, CultureInfo.InvariantCulture);\n        var credentialScope = $\"{dateStamp}/{region}/{service}/{Aws4HmacFields.Aws4Request}\";\n\n        Console.WriteLine($\"Scheme: {Aws4HmacFields.Scheme}\");\n        Console.WriteLine($\"Date-time stamp: {dateTimeStamp}\");\n        Console.WriteLine($\"Credential scope: {credentialScope}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "71a937d8d16ddd0315244771",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#3",
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "fenceOrdinal": 3,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.AwsSignature4;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var timestamp = new DateTime(2024, 1, 15, 14, 30, 45, DateTimeKind.Utc);\n\n        // Convert to full date-time format for x-amz-date header\n        var dateTimeForHeader = timestamp.ToAwsDateTimeString();\n\n        Console.WriteLine($\"Value for x-amz-date header: {dateTimeForHeader}\");  // Output: 20240115T143045Z\n    }\n}"
+      }
+    },
+    {
+      "id": "b58175b920507cf4e2c21bfb",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeader#1",
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeader",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.AwsSignature4;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var headerString = \"AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20220710/eu-west-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3d2c4a14b38d0283bb697176ade57b2118110de0f00c387d7f0ef58c55a5b91d\";\n\n        var header = Aws4HmacAuthorizationHeader.Create(headerString);\n\n        Console.WriteLine($\"Client ID: {header.ClientId}\");\n        Console.WriteLine($\"Credential Scope: {header.CredentialScope}\");\n        Console.WriteLine($\"Signed Headers: {string.Join(\";\", header.SignedHeaders)}\");\n        Console.WriteLine($\"Signature: {header.Signature}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "cb440dc62cec90ecbbb7d44f",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeaderBuilder#1",
+      "uid": "Codebelt.Extensions.AwsSignature4.Aws4HmacAuthorizationHeaderBuilder",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.AwsSignature4;\nusing Microsoft.AspNetCore.Http;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var timestamp = new DateTime(2022, 7, 10, 12, 50, 42, DateTimeKind.Utc);\n        var request = new DefaultHttpContext().Request;\n        request.Method = \"GET\";\n        request.Path = \"/\";\n        request.QueryString = QueryString.Create(\"list-type\", \"2\");\n        request.Headers.Host = \"cuemon.s3.amazonaws.com\";\n        request.Headers[\"x-amz-date\"] = timestamp.ToAwsDateTimeString();\n        // SHA-256 digest of the empty GET request body.\n        request.Headers[\"x-amz-content-sha256\"] = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\";\n\n        var header = new Aws4HmacAuthorizationHeaderBuilder()\n            .AddFromRequest(request)\n            .AddClientId(\"AKIAIOSFODNN7EXAMPLE\")\n            .AddClientSecret(\"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\")\n            .AddCredentialScope(timestamp, region: \"eu-west-1\", service: \"s3\")\n            .Build();\n\n        Console.WriteLine(header);\n    }\n}"
+      }
+    },
+    {
+      "id": "d3c33640cc03b136d4eee7dc",
+      "exampleId": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions#2",
+      "uid": "Codebelt.Extensions.AwsSignature4.DateTimeExtensions",
+      "fenceOrdinal": 2,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AwsSignature4@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.AwsSignature4;\n\nnamespace Aws4Example;\n\nclass Program\n{\n    static void Main()\n    {\n        var timestamp = new DateTime(2024, 1, 15, 9, 30, 45, DateTimeKind.Utc);\n\n        // Convert to date-only format for credential scope\n        var dateForScope = timestamp.ToAwsDateString();\n\n        Console.WriteLine($\"Date for credential scope: {dateForScope}\");  // Output: 20240115\n    }\n}"
+      }
+    }
+  ]
+}
