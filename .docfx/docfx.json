@@ -11,11 +11,7 @@
       ],
       "dest": "api",
       "memberLayout": "separatePages",
-      "filter": "filterConfig.yml",
-      "properties": {
-        "SignAssembly": "false",
-        "SkipSignAssembly": "true"
-      }
+      "filter": "filterConfig.yml"
     }
   ],
   "build": {
